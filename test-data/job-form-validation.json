@@ -1,0 +1,10 @@
+[
+  { "id": "DD-JOB-01", "case": "missing title", "data": { "title": "", "location": "Remote", "jobType": "Internship", "description": "x", "requiredSkills": ["python"] }, "field": "title", "message": "Enter a job title." },
+  { "id": "DD-JOB-02", "case": "missing location", "data": { "title": "QA Intern", "location": "", "jobType": "Internship", "description": "x", "requiredSkills": ["python"] }, "field": "location", "message": "Enter a location." },
+  { "id": "DD-JOB-03", "case": "openings is zero", "data": { "title": "QA Intern", "location": "Remote", "jobType": "Internship", "openings": "0", "description": "x", "requiredSkills": ["python"] }, "field": "openings", "message": "Enter a whole number from 1 to 999." },
+  { "id": "DD-JOB-04", "case": "openings above 999", "data": { "title": "QA Intern", "location": "Remote", "jobType": "Internship", "openings": "1000", "description": "x", "requiredSkills": ["python"] }, "field": "openings", "message": "Enter a whole number from 1 to 999." },
+  { "id": "DD-JOB-05", "case": "missing description", "data": { "title": "QA Intern", "location": "Remote", "jobType": "Internship", "description": "", "requiredSkills": ["python"] }, "field": "description", "message": "Enter a job description." },
+  { "id": "DD-JOB-06", "case": "no required skill", "data": { "title": "QA Intern", "location": "Remote", "jobType": "Internship", "description": "x" }, "field": "skills", "message": "Add at least one required skill to publish." },
+  { "id": "DD-JOB-07", "case": "experience is not a number", "data": { "title": "QA Intern", "location": "Remote", "jobType": "Internship", "description": "x", "requiredSkills": ["python"], "minExperience": "two" }, "field": "min_years", "message": "Enter years as a number, e.g. 1 or 1.5." },
+  { "id": "DD-JOB-08", "case": "experience above 50", "data": { "title": "QA Intern", "location": "Remote", "jobType": "Internship", "description": "x", "requiredSkills": ["python"], "minExperience": "51" }, "field": "min_years", "message": "Enter 50 years or fewer." }
+]

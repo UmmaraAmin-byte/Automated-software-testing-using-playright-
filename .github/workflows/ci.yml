@@ -1,0 +1,28 @@
+name: Playwright tests (static checks)
+
+# UpLinq, the application under test, is a private Final Year Project repository, so this public
+# repository holds only the tests. CI here checks that every test compiles and that Playwright can
+# load and list the whole suite for every project. The full runs happen against a running UpLinq
+# (on the developer laptop and in the private repository's CI); their results are in the lab report.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check all tests
+        run: npx tsc --noEmit
+      - name: List the full suite (all 8 projects)
+        run: npx playwright test --list
+      - name: List the 8 viva tests
+        run: npx playwright test -c playwright.viva.config.ts --list

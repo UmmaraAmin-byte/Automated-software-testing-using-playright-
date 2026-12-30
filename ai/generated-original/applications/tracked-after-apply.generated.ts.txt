@@ -1,0 +1,23 @@
+// spec: specs/uplinq-candidate-discovery.plan.md
+// seed: tests/16-ai-generated/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Application tracking', () => {
+  test('a new application appears as Submitted on My Applications', async ({ page }) => {
+    // 1. Open the seeded job from search, click Apply for this Job, keep No cover letter and click Preview application
+    await page.getByRole('link', { name: 'View details of E2E Python' }).click();
+    await page.getByRole('link', { name: 'Apply for this Job', exact: true }).click();
+    await page.getByRole('button', { name: 'Preview application' }).click();
+    await expect(page.getByRole('heading', { name: 'Check your application' })).toBeVisible();
+
+    // 2. Click Submit application
+    await page.getByRole('button', { name: 'Submit application' }).click();
+    await expect(page.getByRole('heading', { name: 'Application submitted' })).toBeVisible();
+
+    // 3. Open My Applications from the sidebar
+    await page.getByRole('link', { name: 'My Applications' }).click();
+    await expect(page.getByText('E2E Python Intern mxvzw35uk7n3').first()).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Submitted' }).first()).toBeVisible();
+  });
+});

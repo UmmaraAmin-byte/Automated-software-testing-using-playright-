@@ -1,0 +1,7 @@
+[
+  { "query": "js", "expectedSkill": "JavaScript", "alias": "JS" },
+  { "query": "docker", "expectedSkill": "manage ICT virtualisation environments", "alias": "Docker" },
+  { "query": "rest", "expectedSkill": "web services", "alias": "REST APIs" },
+  { "query": "ml", "expectedSkill": "machine learning", "alias": "ML" },
+  { "query": "postgres", "expectedSkill": "PostgreSQL", "alias": null }
+]

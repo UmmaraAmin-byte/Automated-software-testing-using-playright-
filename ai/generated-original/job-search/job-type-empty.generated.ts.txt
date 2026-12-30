@@ -1,0 +1,17 @@
+// spec: specs/uplinq-candidate-discovery.plan.md
+// seed: tests/16-ai-generated/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Job search and filters', () => {
+  test('job type filter with no matching jobs shows the empty state', async ({ page }) => {
+    // 1. Type the seeded job title into Keywords
+    await page.getByRole('textbox', { name: 'Keywords' }).fill('E2E Python Intern mxvzvlhgcx8v');
+    await expect(page.getByText('job found')).toBeVisible();
+
+    // 2. Choose Mid level in the Job type filter
+    await page.getByLabel('Job type').selectOption('Mid level');
+    await expect(page.getByText('No jobs found')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'E2E Python Intern mxvzvlhgcx8v' })).toBeHidden();
+  });
+});

@@ -1,0 +1,21 @@
+// spec: specs/uplinq-candidate-discovery.plan.md
+// seed: tests/16-ai-generated/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Job search and filters', () => {
+  test('keyword search narrows results to the matching job', async ({ page }) => {
+    // 1. Type the seeded job title into the Keywords box
+    await page.getByRole('textbox', { name: 'Keywords' }).fill('E2E Python Intern mxvzul89s7e4');
+
+    // The status line shows 1 job found
+    await expect(page.getByText('job found')).toBeVisible();
+
+    // A card with the seeded job title is shown
+    await expect(page.getByRole('heading', { name: 'E2E Python Intern mxvzul89s7e4' })).toBeVisible();
+
+    // The card lists its key skills, with Python among them
+    await expect(page.getByRole('list', { name: 'Key skills for E2E Python' })).toBeVisible();
+    await expect(page.getByText('Python (computer programming)')).toBeVisible();
+  });
+});

@@ -1,0 +1,24 @@
+{
+  "name": "uplinq-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright automated testing framework for UpLinq (Final Lab Project)",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test --project=api",
+    "test:visual": "playwright test --grep @visual",
+    "test:responsive": "playwright test --grep @responsive",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen http://localhost:5173",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
