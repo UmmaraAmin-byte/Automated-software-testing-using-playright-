@@ -24,5 +24,3 @@ jobs:
         run: npx tsc --noEmit
       - name: List the full suite (all 8 projects)
         run: npx playwright test --list
-      - name: List the 8 viva tests
-        run: npx playwright test -c playwright.viva.config.ts --list
