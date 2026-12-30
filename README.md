@@ -35,7 +35,6 @@ tests here run against a locally running copy of UpLinq.
 | `tests/15-codegen` | a raw Codegen recording and its refactored version |
 | `tests/16-ai-generated` | tests made by the Playwright Planner and Generator agents, fixed by the Healer agent |
 | `tests/17-ai-live` | the AI tailoring feature tested against the real Groq model (skipped when no key is set) |
-| `viva/` | the 8 most important tests with a comment on every step, plus 3 tests that fail on purpose |
 
 Tags: `@smoke`, `@regression`, `@api`, `@visual`, `@responsive`, `@pom`, `@data-driven`, `@network`, `@auth`, `@codegen`, `@ai-generated`, `@defect` and others. Run a tag with `npx playwright test --grep @smoke`.
 
@@ -43,7 +42,6 @@ Tags: `@smoke`, `@regression`, `@api`, `@visual`, `@responsive`, `@pom`, `@data-
 
 ```
 playwright.config.ts        8 projects, reporters, evidence (screenshot, video, trace), visual settings
-playwright.viva.config.ts   runs only the viva/ folder
 pages/                      Page Object Model: BasePage + 10 screens
 fixtures/auth.setup.ts      signs in each role once and saves the session (storageState)
 fixtures/test-fixtures.ts   custom fixtures: api, users, recruiterPage, candidatePage, adminPage, page objects, openJob, confirmedResumeId
@@ -54,7 +52,6 @@ tests/__screenshots__/      approved visual baselines, one set per operating sys
 specs/                      test plan written by the Playwright Planner agent
 ai/                         MCP bridge, Healer log, MCP call log, original Generator output
 .claude/agents/             Planner, Generator and Healer agent definitions
-viva/                       8 commented tests and a failure demo
 ```
 
 ## Running the tests
@@ -71,7 +68,6 @@ npx playwright test --project=chromium    # one browser
 npx playwright test --grep @smoke         # one tag
 npx playwright test --ui                  # UI mode
 npx playwright show-report                # HTML report
-npx playwright test -c playwright.viva.config.ts   # the 8 viva tests
 ```
 
 Other addresses can be set with `BASE_URL` and `API_URL`. With `START_SERVERS=1` and `UPLINQ_DIR`

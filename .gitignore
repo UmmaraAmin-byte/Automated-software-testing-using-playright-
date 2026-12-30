@@ -4,5 +4,3 @@ playwright-report/
 blob-report/
 .auth/
 .playwright-mcp/
-test-results-viva/
-playwright-report-viva/
